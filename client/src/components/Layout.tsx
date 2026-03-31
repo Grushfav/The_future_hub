@@ -1,0 +1,138 @@
+import { Link, Outlet } from "react-router-dom";
+import Navbar from "./Navbar";
+import ChatWidget from "./ChatWidget";
+
+const SOCIAL = {
+  facebook: "https://www.facebook.com/",
+  instagram: "https://www.instagram.com/",
+  tiktok: "https://www.tiktok.com/",
+} as const;
+
+function SocialIconFacebook({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.952 10.125 11.858v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+      />
+    </svg>
+  );
+}
+
+function SocialIconInstagram({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.498 2.913.558 1.28.06 1.687.072 4.946.072s3.668-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.338 1.384-2.126.296-.765.498-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.648.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+      />
+    </svg>
+  );
+}
+
+function SocialIconTikTok({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"
+      />
+    </svg>
+  );
+}
+
+export default function Layout() {
+  return (
+    <div className="min-h-screen flex flex-col md:flex-row">
+      <Navbar />
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-8">
+          <Outlet />
+        </main>
+        <footer className="border-t border-black/5 bg-white py-8 px-4">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8 lg:items-start lg:justify-between">
+            <div className="space-y-3">
+              <p className="font-[family-name:var(--font-heading)] font-bold text-[#002663] text-lg">
+                Contact the Career Office
+              </p>
+              <p className="text-sm text-[#002663]/75 leading-relaxed">
+                The Future Hub team · University of the West Indies
+              </p>
+              <p className="text-sm text-[#002663]/70">
+                Email:{" "}
+                <a
+                  className="text-[#F39200] font-semibold hover:underline"
+                  href="mailto:career-office@futurehub.uwi.edu"
+                >
+                  career-office@futurehub.uwi.edu
+                </a>
+              </p>
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <a
+                  href={SOCIAL.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002663] hover:text-[#1877F2] transition"
+                  aria-label="The Future Hub on Facebook"
+                >
+                  <SocialIconFacebook className="h-6 w-6" />
+                </a>
+                <a
+                  href={SOCIAL.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002663] hover:text-[#E4405F] transition"
+                  aria-label="The Future Hub on Instagram"
+                >
+                  <SocialIconInstagram className="h-6 w-6" />
+                </a>
+                <a
+                  href={SOCIAL.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002663] hover:text-[#000000] transition"
+                  aria-label="The Future Hub on TikTok"
+                >
+                  <SocialIconTikTok className="h-6 w-6" />
+                </a>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <p className="font-[family-name:var(--font-heading)] font-bold text-[#002663] text-lg">
+                Quick navigation
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to="/opportunities"
+                  className="rounded-[12px] bg-white border border-black/5 px-4 py-2 text-sm font-semibold text-[#002663] hover:border-[#00A896]/40 transition"
+                >
+                  Opportunities
+                </Link>
+                <Link
+                  to="/resources"
+                  className="rounded-[12px] bg-white border border-black/5 px-4 py-2 text-sm font-semibold text-[#002663] hover:border-[#00A896]/40 transition"
+                >
+                  Career Toolkit
+                </Link>
+                <Link
+                  to="/student/profile?tab=academic"
+                  className="rounded-[12px] bg-white border border-black/5 px-4 py-2 text-sm font-semibold text-[#002663] hover:border-[#00A896]/40 transition"
+                >
+                  Student Profile
+                </Link>
+                <Link
+                  to="/about"
+                  className="rounded-[12px] bg-white border border-black/5 px-4 py-2 text-sm font-semibold text-[#002663] hover:border-[#00A896]/40 transition"
+                >
+                  About
+                </Link>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <ChatWidget />
+    </div>
+  );
+}

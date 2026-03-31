@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hub-blue: #002663;
+  --color-hub-gold: #F39200;
+  --color-hub-teal: #00a896;
+  --color-hub-gray: #F5F5F5;
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius-card: 12px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-hub-gray);
+  color: #333333;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
